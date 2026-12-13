@@ -45,21 +45,14 @@ Buy a domain (for example from GoDaddy, Hostinger or Namecheap), then in Vercel 
 **Project → Settings → Domains**, add it, and copy the DNS records Vercel shows you
 into your domain provider's settings. Vercel adds the padlock (HTTPS) for free.
 
-## Turning on the contact form
+## Contact form
 
-The form is built and ready, but it does not send anything until it has a key.
-Until then, visitors who press the button see your email and phone number instead.
+The form sends each enquiry to your inbox through [Web3Forms](https://web3forms.com).
+The access key is in `index.html` (search for `access_key`). It is safe to keep
+in the page; Web3Forms designed it to be public.
 
-We suggest [Web3Forms](https://web3forms.com): it is free for a small website,
-needs no server, and emails each enquiry straight to your inbox.
-
-1. Go to web3forms.com, enter the email address that should receive enquiries,
-   and they email you an **access key** (a long code).
-2. Open `index.html`, find `YOUR_WEB3FORMS_ACCESS_KEY` and replace it with that code.
-3. Save, commit and merge. Send yourself a test message from the live site.
-
-The key is safe to keep in the page; Web3Forms designed it to be public.
-(Formspree is a similar alternative if you prefer it.)
+To send enquiries to a different email address, create a new key at
+web3forms.com with that address and replace the old key.
 
 ## ICAI note
 
