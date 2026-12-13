@@ -3,37 +3,31 @@
 The website for **Nexvia Advisory**, Chartered Accountants & Advisors
 (Hyderabad and Rajahmundry). *Easing compliances, empowering entrepreneurs.*
 
-It is a plain HTML and CSS site. There is no build step and nothing to install:
-every page is a normal `.html` file you can open in a browser.
+It is a single-page website in one file, `index.html`, with the styles and
+script inside it. There is no build step and nothing to install: double-click
+`index.html` to open it in your browser.
 
 ## What is where
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page |
-| `services.html` | Services page (opens at `/services`) |
-| `about.html` | About and team page (`/about`) |
-| `insights.html` | Insights / articles page (`/insights`) |
-| `contact.html` | Contact page with the enquiry form (`/contact`) |
-| `404.html` | Shown when someone opens a page that does not exist |
-| `assets/css/styles.css` | All the colours, fonts and layout |
-| `assets/js/main.js` | The mobile menu and the contact form |
+| `index.html` | The whole website: header, all sections, contact form and footer |
 | `favicon.svg` | The small logo shown in the browser tab |
-| `vercel.json` | Tells Vercel to serve `/services` instead of `/services.html` |
+| `vercel.json` | Small settings file for Vercel |
+| `robots.txt` | Tells search engines they may index the site |
 
 ## Making small changes
 
-- **Change some wording:** open the page's `.html` file, find the sentence, edit it, save.
-- **Change a colour:** open `assets/css/styles.css`. The colours are at the top,
-  each with a comment saying what it is used for.
-- **Change the menu or footer:** these are repeated at the top and bottom of every
-  `.html` file, so make the same change in each one.
-- **Phone or email:** search all files for `81798 72132` or `caspvsk@gmail.com`.
-  They also appear in `assets/js/main.js` (in the form's error messages).
+Open `index.html` in any text editor (VS Code is a good free one) and search for
+the words you want to change.
 
-To preview on your own computer, double-click `index.html`. Links between pages
-work best on the live site or with a small local server
-(for example `npx serve .` from this folder).
+- **Headings and paragraphs** are written directly in the page.
+- **Service cards, "Who we work with", the four steps, the team and the
+  Insights cards** are listed near the bottom, inside `<script>`, one line each.
+  Each block has a comment above it saying what it is. Change the text between
+  the quote marks and keep the quotes and commas as they are.
+- **Colours** are at the top, inside `<style>`, in the `:root` block.
+- **Phone or email:** search for `81798 72132` or `caspvsk@gmail.com`.
 
 ## Putting it live on Vercel (free)
 
@@ -61,7 +55,7 @@ needs no server, and emails each enquiry straight to your inbox.
 
 1. Go to web3forms.com, enter the email address that should receive enquiries,
    and they email you an **access key** (a long code).
-2. Open `contact.html`, find `YOUR_WEB3FORMS_ACCESS_KEY` and replace it with that code.
+2. Open `index.html`, find `YOUR_WEB3FORMS_ACCESS_KEY` and replace it with that code.
 3. Save, commit and merge. Send yourself a test message from the live site.
 
 The key is safe to keep in the page; Web3Forms designed it to be public.
