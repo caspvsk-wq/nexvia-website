@@ -9,6 +9,8 @@
 <meta property="og:description" content="Easing compliances, empowering entrepreneurs. Tax advisory, income tax, IT and GST notices, compliance and audit from Hyderabad and Rajahmundry.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0f1d42">
+<!-- Always show the light navy and champagne design, even when a phone is in dark mode -->
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +18,10 @@
 <style>
 /* Colours: change them here and they update everywhere.
    --p navy, --p2 lighter navy, --p3 darkest navy, --a champagne gold, --a2 light champagne */
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
  --paper:#f8f6f1;--surf:#ffffff;--tint:#efeae0;--p:#0f1d42;--p2:#1d3170;--p3:#08112a;--a:#a8813c;--a2:#e6cf9a;--b:#4a63d8;
- --bg:light-dark(var(--paper),#0d1226);--ink:light-dark(#141b2d,#eef0f6);--soft:light-dark(#5a6072,#a9afc2);
- --card:light-dark(var(--surf),#151b33);--tintc:light-dark(var(--tint),#111730);--line:light-dark(#e4dfd4,#262d4a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+ --bg:var(--paper);--ink:#141b2d;--soft:#5a6072;
+ --card:var(--surf);--tintc:var(--tint);--line:#e4dfd4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -84,8 +85,6 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px}
 .strip div+div{border-left:1px solid var(--line)}
 .strip b{display:block;font:800 clamp(30px,3.4vw,40px)/1 "Red Hat Display",sans-serif;color:var(--p);margin-bottom:8px}
 @media(max-width:700px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.strip div+div{border-left:0;border-top:1px solid var(--line)}}
-:root[data-theme=dark] .strip b{color:var(--a2)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .strip b{color:var(--a2)}}
 
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:48px}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
