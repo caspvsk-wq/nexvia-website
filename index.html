@@ -62,11 +62,12 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.1}
 .logo b{display:block;font:800 21px "Red Hat Display",sans-serif;letter-spacing:.06em}
 .logo small{display:block;font-size:12px;color:var(--a)}
-nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--soft)}
 nav a:hover{color:var(--ink)}
 header .btn{min-height:44px;padding:0 20px;font-size:15px}
-@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+nav a,header .btn,.logo b,.logo small{white-space:nowrap}
+@media(max-width:1180px){nav{display:none}header .btn{margin-left:auto}}
 @media(max-width:440px){.logo small{display:none}}
 
 .hero{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(36px,5vw,72px)}
@@ -200,6 +201,15 @@ footer a:hover{color:#fff}
 .lk a small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
 .lk a svg{flex:none;color:var(--a)}
 .lk a:hover b{color:var(--a)}
+
+/* ---- Our apps ---- */
+#apps{padding-top:0}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.app{background:var(--p);color:#f3f1ec;border-radius:22px;padding:28px;display:grid;gap:12px;align-content:start}
+.app .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,#fff 10%,var(--p))}
+.app p{color:color-mix(in srgb,#fff 74%,var(--p))}
+.app .btn{justify-self:start;margin-top:6px;background:var(--a2);color:var(--p3);min-height:46px}
+.app .btn:hover{background:#fff}
 </style>
 </head>
 <body>
@@ -211,7 +221,7 @@ footer a:hover{color:#fff}
    <span><b>NEXVIA</b><small>Chartered Accountants &amp; Advisors</small></span>
   </a>
   <nav aria-label="Main">
-   <a href="#services">Services</a><a href="#clients">Who we serve</a><a href="#approach">Approach</a><a href="#team">Team</a><a href="#insights">Insights</a><a href="#contact">Contact</a>
+   <a href="#services">Services</a><a href="#clients">Who we serve</a><a href="#approach">Approach</a><a href="#team">Team</a><a href="#insights">Insights</a><a href="#apps">Our Apps</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn pri" href="#contact">Book a consultation</a>
  </div>
@@ -378,6 +388,27 @@ footer a:hover{color:#fff}
  </div>
 </section>
 
+<!--
+  OUR APPS
+  To add another app, copy one <article class="app"> block and change its name, text and link.
+-->
+<section class="band" id="apps">
+ <div class="wrap">
+  <div class="head">
+   <h2>Our apps</h2>
+   <p class="soft">Online tools from Nexvia Advisory. Each one opens in a new tab.</p>
+  </div>
+  <div class="apps">
+   <article class="app">
+    <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8c677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+    <h3>Invoice app</h3>
+    <p>Create, manage and download invoices.</p>
+    <a class="btn" href="INVOICE_APP_URL" target="_blank" rel="noopener">Open invoice app<span class="hp"> (opens in a new tab)</span></a>
+   </article>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="links">
  <div class="wrap">
   <div class="head">
@@ -433,7 +464,7 @@ footer a:hover{color:#fff}
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#top"><span><b>NEXVIA</b><small>Chartered Accountants &amp; Advisors</small></span></a>
-   <a href="#services">Services</a><a href="#team">Team</a><a href="#insights">Insights</a><a href="#links">Useful links</a><a href="#contact">Contact</a>
+   <a href="#services">Services</a><a href="#team">Team</a><a href="#insights">Insights</a><a href="#apps">Our Apps</a><a href="#links">Useful links</a><a href="#contact">Contact</a>
   </div>
   <p class="disc">Disclaimer: This website provides general information about Nexvia Advisory and its services. Nothing on it is professional advice; please consult us before acting on any information here. No particular outcome in tax, audit or regulatory matters is guaranteed.</p>
   <p>© <span id="yr">2026</span> Nexvia Advisory. Easing compliances, empowering entrepreneurs.</p>
