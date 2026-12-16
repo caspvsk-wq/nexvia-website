@@ -15,6 +15,8 @@ script inside it. There is no build step and nothing to install: double-click
 | `favicon.svg` | The small logo shown in the browser tab |
 | `vercel.json` | Small settings file for Vercel |
 | `robots.txt` | Tells search engines they may index the site |
+| `sitemap.xml` | Tells search engines which page to index |
+| `og-image.jpg` | The preview picture shown when the link is shared on WhatsApp, LinkedIn and so on |
 
 ## Making small changes
 
