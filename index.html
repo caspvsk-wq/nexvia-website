@@ -143,8 +143,10 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 label{font-size:14px;color:var(--soft);display:grid;gap:6px}
 input,select,textarea{font:16px "Red Hat Text",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:110px;resize:vertical}
+.tel{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:8px}
+.tel select{padding-inline:10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.tel{grid-template-columns:minmax(0,6.5em) minmax(0,1fr)}}
 .hp{position:absolute;left:-9999px}
 #ok{display:none;background:var(--tintc);border-radius:12px;padding:12px 14px;font-size:15px}
 .reach{display:grid;gap:16px;margin-top:28px}
@@ -411,7 +413,7 @@ footer a:hover{color:#fff}
    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
    <div class="row">
     <label for="nm">Your name<input id="nm" name="name" required autocomplete="name"></label>
-    <label for="ph">Phone<input id="ph" name="phone" type="tel" autocomplete="tel"></label>
+    <label for="ph">Phone<span class="tel"><select id="pc" name="phone_code" aria-label="Country code" autocomplete="tel-country-code"><option value="+91">+91</option><option value="+1">+1</option><option value="+44">+44</option><option value="+971">+971</option><option value="+966">+966</option><option value="+974">+974</option><option value="+968">+968</option><option value="+965">+965</option><option value="+973">+973</option><option value="+65">+65</option><option value="+60">+60</option><option value="+61">+61</option><option value="+64">+64</option><option value="+49">+49</option><option value="+353">+353</option><option value="+27">+27</option><option value="Other">Other</option></select><input id="ph" name="phone" type="tel" autocomplete="tel-national" inputmode="tel"></span></label>
    </div>
    <div class="row">
     <label for="em">Email<input id="em" name="email" type="email" required autocomplete="email"></label>
@@ -539,6 +541,14 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* ---- Contact form: sends through Web3Forms once a real access key is set above ---- */
 const f=document.getElementById('f'),ok=document.getElementById('ok');
+/* Country code: picking one also sets the Country box; the code is sent together with the number */
+const pc=document.getElementById('pc'),ct=document.getElementById('ct');
+pc.addEventListener('change',()=>{ct.value=pc.value==='+91'?'India':pc.value==='+1'?'USA':'Other'});
+const payload=()=>{const d=Object.fromEntries(new FormData(f));
+ const code=d.phone_code==='Other'?'':d.phone_code;
+ d.phone=d.phone?(code?code+' ':'')+d.phone.trim():'';
+ d.phone_code=pc.options[pc.selectedIndex].text;
+ return d};
 const say=m=>{ok.textContent=m;ok.style.display='block'};
 const fallback='please email caspvsk@gmail.com or call +91 81798 72132.';
 f.addEventListener('submit',async e=>{
@@ -548,7 +558,7 @@ f.addEventListener('submit',async e=>{
  if(!key||key.startsWith('YOUR_')){say('The online form is not connected yet, so '+fallback);return}
  const btn=f.querySelector('button[type=submit]');btn.disabled=true;
  try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload())});
   const d=await r.json();
   if(!d.success)throw 0;
   f.reset();say('Thank you. Your message has reached us and we will be in touch soon.');
