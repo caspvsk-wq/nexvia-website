@@ -8,6 +8,20 @@
 <meta property="og:title" content="Nexvia Advisory | Chartered Accountants &amp; Advisors">
 <meta property="og:description" content="Easing compliances, empowering entrepreneurs. Tax advisory, income tax, IT and GST notices, compliance and audit from Hyderabad and Rajahmundry.">
 <meta property="og:type" content="website">
+<!-- Website address. If you move to your own domain, change nexvia-website.vercel.app here, in sitemap.xml and in robots.txt -->
+<link rel="canonical" href="https://nexvia-website.vercel.app/">
+<meta property="og:url" content="https://nexvia-website.vercel.app/">
+<meta property="og:site_name" content="Nexvia Advisory">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://nexvia-website.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nexvia Advisory: Easing compliances, empowering entrepreneurs">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Business details for Google search results -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AccountingService","name":"Nexvia Advisory","alternateName":"NEXVIA","description":"Chartered accountancy firm offering tax advisory, income tax services, IT and GST notice handling, company compliance, CMA data, accounting and audit.","slogan":"Easing compliances, empowering entrepreneurs","url":"https://nexvia-website.vercel.app/","image":"https://nexvia-website.vercel.app/og-image.jpg","logo":"https://nexvia-website.vercel.app/favicon.svg","telephone":"+91-81798-72132","email":"caspvsk@gmail.com","areaServed":"IN","address":[{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"},{"@type":"PostalAddress","addressLocality":"Rajahmundry","addressRegion":"Andhra Pradesh","addressCountry":"IN"}]}
+</script>
 <meta name="theme-color" content="#0f1d42">
 <!-- Always show the light navy and champagne design, even when a phone is in dark mode -->
 <meta name="color-scheme" content="only light">
@@ -67,7 +81,19 @@ nav a{text-decoration:none;color:var(--soft)}
 nav a:hover{color:var(--ink)}
 header .btn{min-height:44px;padding:0 20px;font-size:15px}
 nav a,header .btn,.logo b,.logo small{white-space:nowrap}
-@media(max-width:1180px){nav{display:none}header .btn{margin-left:auto}}
+.mt{display:none;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;flex:none}
+.mt svg{width:22px;height:22px}
+.mt .x,header.open .mt .m{display:none}header.open .mt .x{display:block}
+@media(max-width:1180px){
+ header .btn{margin-left:auto}
+ .mt{display:grid}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:8px max(5vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(15,29,66,.35)}
+ header.open nav{display:flex}
+ nav a{padding:14px 4px;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
+ nav a:last-child{border-bottom:0}
+}
+.bs{display:none}
+@media(max-width:420px){header .wrap{gap:12px}header .btn{padding:0 16px}.bl{display:none}.bs{display:inline}}
 @media(max-width:440px){.logo small{display:none}}
 
 .hero{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(36px,5vw,72px)}
@@ -220,10 +246,11 @@ footer a:hover{color:#fff}
    <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#08112a"/><path d="M9 25V9l16 16V9" fill="none" stroke="#d2a748" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
    <span><b>NEXVIA</b><small>Chartered Accountants &amp; Advisors</small></span>
   </a>
-  <nav aria-label="Main">
+  <nav aria-label="Main" id="mnav">
    <a href="#services">Services</a><a href="#clients">Who we serve</a><a href="#approach">Approach</a><a href="#team">Team</a><a href="#insights">Insights</a><a href="#apps">Our Apps</a><a href="#contact">Contact</a>
   </nav>
-  <a class="btn pri" href="#contact">Book a consultation</a>
+  <a class="btn pri" href="#contact"><span class="bl">Book a consultation</span><span class="bs">Book a call</span></a>
+  <button class="mt" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Open menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  </div>
 </header>
 
@@ -472,6 +499,14 @@ footer a:hover{color:#fff}
 </footer>
 
 <script>
+/* ---- Menu button on phones, tablets and small laptops ---- */
+{const h=document.querySelector('header'),b=h.querySelector('.mt');
+ const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+ b.addEventListener('click',()=>set(!h.classList.contains('open')));
+ h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+ document.addEventListener('click',e=>{if(!h.contains(e.target))set(false)});}
+
 {
 const svg=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8c677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I={
