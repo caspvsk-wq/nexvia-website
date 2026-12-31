@@ -3,19 +3,20 @@
 The website for **Nexvia Advisory**, Chartered Accountants & Advisors
 (Hyderabad and Rajahmundry). *Easing compliances, empowering entrepreneurs.*
 
-It is a single-page website in one file, `index.html`, with the styles and
-script inside it. There is no build step and nothing to install: double-click
+The main page is one file, `index.html`, with the styles and script inside it.
+The Insights articles are separate pages in the `insights` folder. There is no build step and nothing to install: double-click
 `index.html` to open it in your browser.
 
 ## What is where
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole website: header, all sections, contact form and footer |
+| `index.html` | The main page: header, all sections, contact form and footer |
+| `insights/` | One page per article, plus `article.css` with the styles they share |
 | `favicon.svg` | The small logo shown in the browser tab |
 | `vercel.json` | Small settings file for Vercel |
 | `robots.txt` | Tells search engines they may index the site |
-| `sitemap.xml` | Tells search engines which page to index |
+| `sitemap.xml` | Tells search engines which pages to index |
 | `og-image.jpg` | The preview picture shown when the link is shared on WhatsApp, LinkedIn and so on |
 
 ## Making small changes
@@ -30,6 +31,16 @@ the words you want to change.
   the quote marks and keep the quotes and commas as they are.
 - **Colours** are at the top, inside `<style>`, in the `:root` block.
 - **Phone or email:** search for `81798 72132` or `caspvsk@gmail.com`.
+
+## Insights articles
+
+- **Editing:** open the article in `insights/` and change the words. Update the
+  "Updated" date near the top, and `dateModified` and the date in the closing note.
+- **Adding one:** copy an article file, change its text, title, description and
+  addresses at the top, then add a line to the Insights list in `index.html` and
+  a line to `sitemap.xml`.
+- **Review them** when tax rates, due dates or company law change, and after each
+  Budget. The facts were last checked on 31 December 2026.
 
 ## Putting it live on Vercel (free)
 

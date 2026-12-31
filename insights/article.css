@@ -1,0 +1,56 @@
+/* Styles shared by the Insights articles. Colours match index.html. */
+:root{color-scheme:only light;--paper:#f8f6f1;--card:#fff;--tint:#efeae0;--p:#0f1d42;--p2:#1d3170;--p3:#08112a;--a:#a8813c;--at:#80602a;--a2:#e6cf9a;--ink:#141b2d;--soft:#5a6072;--line:#e4dfd4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,48px);line-height:1.1}
+h2{font-weight:800;font-size:clamp(23px,2.6vw,29px);line-height:1.2;margin:48px 0 14px}
+h3{font-weight:600;font-size:20px;line-height:1.3;margin:28px 0 8px}
+p{margin:0 0 16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+header,main,footer{padding-inline:max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.1;margin-right:auto;white-space:nowrap}
+.logo b{display:block;font:800 21px "Red Hat Display",sans-serif;letter-spacing:.06em}
+.logo small{display:block;font-size:12px;color:var(--a)}
+header .t{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0;white-space:nowrap}
+header .t:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;background:var(--p);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--p2)}
+@media(max-width:520px){.logo small{display:none}header .wrap{gap:16px}}
+main{padding-block:clamp(36px,6vw,72px)}
+article{max-width:760px;margin-inline:auto}
+.k{font-size:15px;color:var(--at);font-weight:600;margin-bottom:12px}
+.lead{font-size:clamp(18px,1.7vw,20px);color:var(--soft);margin:18px 0 12px}
+.meta{font-size:14px;color:var(--soft);padding-bottom:22px;border-bottom:2px solid var(--a)}
+article a{color:var(--p2);text-underline-offset:3px}
+article ul,article ol{padding-left:22px;margin:0 0 18px}
+article li{margin-bottom:8px}
+article li::marker{color:var(--at);font-weight:600}
+.box{background:var(--tint);border-radius:18px;padding:22px 24px;margin:26px 0}
+.box h2{margin:0 0 10px;font-size:21px}
+.box :last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+thead th{background:var(--p);color:#fff;font-weight:600}
+/* On phones each table row becomes a small card with its own labels */
+@media(max-width:680px){
+ thead{position:absolute;left:-9999px}
+ table,tbody,tr,th,td{display:block}
+ table{border:0;background:none}
+ tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:12px 16px}
+ th,td{border:0;padding:4px 0}
+ tbody th{font-size:17px}
+ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--at)}
+}
+.more{max-width:760px;margin:56px auto 0;border-top:1px solid var(--line);padding-top:26px}
+.more h2{margin:0 0 8px;font-size:21px}
+.more a{display:block;padding:12px 0;font-weight:600;text-underline-offset:3px}
+.note{font-size:14.5px;color:var(--soft);margin-top:36px}
+footer{background:var(--p3);color:#a7abb6;font-size:14px;padding-block:36px}
+footer a:hover{color:#fff}
+footer p:last-child{margin:0}
